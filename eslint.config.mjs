@@ -1,0 +1,27 @@
+import { defineConfig, globalIgnores } from "eslint/config";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import nextTs from "eslint-config-next/typescript";
+
+const eslintConfig = defineConfig([
+  ...nextVitals,
+  ...nextTs,
+  {
+    // The domain is pure business logic: no framework, persistence or transport imports.
+    files: ["src/domain/**/*.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            { group: ["react", "react-dom", "next", "next/*"], message: "Domain must not depend on UI/framework." },
+            { group: ["pg"], message: "Domain must not depend on persistence." },
+            { group: ["@/infrastructure/*", "@/application/*", "@/app/*", "@/ui/*"], message: "Domain is the innermost layer." },
+          ],
+        },
+      ],
+    },
+  },
+  globalIgnores([".next/**", "test-results/**", "coverage/**", "next-env.d.ts"]),
+]);
+
+export default eslintConfig;

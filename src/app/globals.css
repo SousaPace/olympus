@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+/*
+ * OLYMPUS design tokens — "Industrial Precision", the visual language shared with ATLAS and ARGOS
+ * (copied from ATLAS src/app/globals.css, 2026-12-10). Single source for every Tailwind class (bg-panel, text-ink-3, border-line,
+ * bg-ok-bg…) and for SVG fills (var(--color-…)). Guide: docs/DESIGN_SYSTEM.md.
+ * The older names (ink, ink-2, line, panel, canvas, ok/hold/warn/wait/done, mock, series) are kept
+ * and point to the new palette, so every screen follows it.
+ * Status colors are ALWAYS paired with text + icon (see ui/status-badge).
+ */
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* identity (same values as Argos) */
+  --color-brand: #182f49; /* Orion Navy: primary actions, active navigation text */
+  --color-brand-dark: #101e30; /* Deep Navy: primary hover */
+  --color-brand-ink: #ffffff;
+  --color-accent: #3279b8; /* Argos Blue: structure lines, selection, focus */
+  --color-silver: #a4adb8;
+  /* U-Frame navigation: inside the active U, hover */
+  --color-uframe-active: #dce9f6;
+  --color-uframe-hover: #f1f6fb;
+
+  /* surfaces and text */
+  --color-canvas: #f1f4f8; /* page background */
+  --color-panel: #ffffff; /* cards, tables, forms */
+  --color-surface-2: #e9eef4; /* table headers, secondary surfaces */
+  --color-line: #dce2e9; /* borders, dividers */
+  --color-line-strong: #cbd5e1; /* form controls, secondary buttons */
+  --color-ink: #17212b; /* main text */
+  --color-ink-2: #475569; /* strong secondary text (Atlas only) */
+  --color-ink-3: #64748b; /* secondary text, metadata */
+  --color-ink-disabled: #94a3b8; /* placeholders, disabled */
+  --color-selected: #dce9f6;
+  --color-hover: #f1f6fb;
+
+  /* semantic tones: text/accent + soft background */
+  --color-ok: #15803d;
+  --color-ok-bg: #dcfce7;
+  --color-hold: #b91c1c; /* critical */
+  --color-hold-bg: #fee2e2;
+  --color-warn: #a16207;
+  --color-warn-bg: #fef3c7;
+  --color-wait: #245a8c; /* information */
+  --color-wait-bg: #dce9f6;
+  --color-done: #475569; /* neutral: in warehouse, closed */
+  --color-done-bg: #e9eef4;
+  --color-mock: #92400e; /* simulated-data banner */
+  --color-mock-bg: #fef3c7;
+  --color-edge-critical: #dc2626; /* 3px left edge of alerts */
+  --color-edge-warning: #eab308;
+  --color-edge-info: #3279b8;
+
+  /* charts (mirrors CHART in src/ui/tokens.ts): Argos Blue leads; the other series step in
+     lightness (navy, light blue) so stacks read in grayscale too. Always with legend + table. */
+  --color-series-1: #3279b8;
+  --color-series-2: #182f49;
+  --color-series-3: #93b8e0;
+  --color-chart-goal: #64748b; /* targets: dashed */
+  --color-grid: #e9eef4;
+
+  --radius-card: 8px;
+  --radius-control: 6px; /* buttons, inputs */
+  --radius-badge: 4px;
+  --shadow-card: 0 1px 2px rgba(16, 30, 48, 0.04);
+  --shadow-float: 0 2px 8px rgba(16, 30, 48, 0.12);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Every number that updates: digits keep their width, nothing shifts. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* Short, quiet transitions only; none for people who ask for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}
+
+/* Remove number spinners: operators type counts on phones. */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
